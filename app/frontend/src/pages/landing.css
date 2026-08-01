@@ -1,0 +1,22 @@
+/* app/frontend/src/pages/landing.css
+   Small helper rules for landing page only. Most styles come from App.css. */
+
+.App.grain {
+  /* keep the same base look as your existing app; only minor tweaks here */
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ensure large hero spacing on landing root */
+@media (min-width: 1024px) {
+  .hero { padding-top: 120px; }
+}
