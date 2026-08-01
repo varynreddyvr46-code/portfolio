@@ -1,0 +1,24 @@
+/app/frontend/src/App.css
+/* Portfolio-specific tweaks */
+.App {
+  min-height: 100vh;
+  position: relative;
+}
+
+.hero-name {
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+
+.section-line {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #C9A961, transparent);
+}
+
+.gold-underline {
+  background-image: linear-gradient(to right, #C9A961 0%, #C9A961 100%);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  padding-bottom: 2px;
+}

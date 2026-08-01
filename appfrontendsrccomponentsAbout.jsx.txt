@@ -1,0 +1,66 @@
+/app/frontend/src/components/About.jsx
+import { about } from "../mock";
+
+const About = () => {
+  return (
+    <section id="about" className="relative py-24 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          <div className="lg:col-span-4 reveal">
+            <div className="sticky top-32">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#C9A961]">
+                {about.eyebrow}
+              </p>
+              <div className="mt-6 section-line w-32" />
+              <p className="mt-6 text-sm text-[#6B7280] max-w-xs">
+                The background, the practice, and the operating principles that guide the work.
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-8">
+            <h2 className="font-display text-[8vw] sm:text-6xl lg:text-[5.4vw] xl:text-[4.6vw] font-medium leading-[1.02] text-[#0B1A2E] reveal">
+              {about.heading.split("strict regulations")[0]}
+              <span className="italic text-[#C9A961]">strict regulations</span>
+              {about.heading.split("strict regulations")[1]}
+            </h2>
+
+            <div className="mt-10 space-y-6 max-w-3xl">
+              {about.paragraphs.map((p, i) => (
+                <p
+                  key={i}
+                  className="text-lg leading-relaxed text-[#0B1A2E]/85 reveal"
+                  dangerouslySetInnerHTML={{
+                    __html: p.replace(
+                      /(CATIA V5|SmarTeam PLM|A350-1000|Qantas|Korean Airlines|Safran Seats GB|4\+ years)/g,
+                      '<span class="font-medium text-[#0B1A2E]">$1</span>'
+                    ),
+                  }}
+                />
+              ))}
+            </div>
+
+            <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl reveal">
+              {about.pillars.map((p, i) => (
+                <div
+                  key={i}
+                  className="group p-6 border border-[#e8e2d1] rounded-2xl bg-[#FBFAF6] hover:bg-white hover:border-[#C9A961]/50 transition-colors duration-500"
+                >
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-[#C9A961]">
+                    0{i + 1}
+                  </div>
+                  <div className="mt-4 font-display text-xl font-medium text-[#0B1A2E]">
+                    {p.label}
+                  </div>
+                  <div className="mt-1 text-sm text-[#6B7280]">{p.sub}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;

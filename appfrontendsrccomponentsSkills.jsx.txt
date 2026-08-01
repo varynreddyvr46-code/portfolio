@@ -1,0 +1,46 @@
+/app/frontend/src/components/Skills.jsx
+import { skillGroups } from "../mock";
+
+const Skills = () => {
+  return (
+    <section id="skills" className="relative py-24 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-14">
+          <div className="lg:col-span-4 reveal">
+            <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#C9A961]">03 · Toolkit</p>
+            <div className="mt-6 section-line w-32" />
+          </div>
+          <div className="lg:col-span-8 reveal">
+            <h2 className="font-display text-5xl md:text-6xl lg:text-7xl font-medium text-[#0B1A2E] leading-[1.04]">
+              The tools I <span className="italic text-[#C9A961]">design with</span>, grouped for clarity.
+            </h2>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          {skillGroups.map((group, i) => (
+            <div
+              key={i}
+              className="reveal group relative p-8 md:p-10 rounded-3xl border border-[#e8e2d1] bg-[#FBFAF6] hover:bg-white hover:border-[#C9A961]/50 transition-colors duration-500 overflow-hidden"
+            >
+              <div className="absolute top-6 right-6 font-mono text-xs text-[#C9A961]/70">0{i + 1}</div>
+              <h3 className="font-display text-2xl md:text-3xl font-medium text-[#0B1A2E]">{group.category}</h3>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {group.items.map((item, j) => (
+                  <span
+                    key={j}
+                    className="inline-block px-4 py-2 rounded-full bg-white border border-[#e8e2d1] text-[13px] text-[#0B1A2E] hover:border-[#C9A961] hover:text-[#0B1A2E] transition-colors"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Skills;

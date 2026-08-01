@@ -1,0 +1,170 @@
+/app/frontend/src/components/Contact.jsx
+import { useState } from "react";
+import { Mail, Phone, MapPin, Linkedin, Download, ArrowUpRight, Send, Check } from "lucide-react";
+import { profile } from "../mock";
+import { useToast } from "../hooks/use-toast";
+
+const Contact = () => {
+  const { toast } = useToast();
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sent, setSent] = useState(false);
+
+  const handle = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    if (!form.name || !form.email || !form.message) {
+      toast({ title: "Please fill in all fields" });
+      return;
+    }
+    const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
+    const body = encodeURIComponent(`${form.message}\n\n— ${form.name}\n${form.email}`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setSent(true);
+    toast({ title: "Opening your mail client…", description: "Message ready to send." });
+    setTimeout(() => setSent(false), 3500);
+  };
+
+  return (
+    <section id="contact" className="relative py-24 md:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          {/* Left */}
+          <div className="lg:col-span-6 reveal">
+            <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#C9A961]">05 · Get in touch</p>
+            <div className="mt-6 section-line w-32" />
+            <h2 className="mt-8 font-display text-5xl md:text-6xl lg:text-7xl font-medium text-[#0B1A2E] leading-[1.02]">
+              Let's build the <span className="italic text-[#C9A961]">next module</span>, together.
+            </h2>
+            <p className="mt-6 max-w-lg text-lg text-[#0B1A2E]/75">
+              Open to design-engineer opportunities in aerospace cabin interiors, seating programs, and NPI support — in Bengaluru or on deputation.
+            </p>
+
+            <div className="mt-10 space-y-4">
+              <a
+                href={`mailto:${profile.email}`}
+                className="group flex items-center justify-between gap-6 py-5 border-b border-[#e8e2d1] hover:border-[#C9A961] transition-colors"
+              >
+                <div className="flex items-center gap-4">
+                  <Mail className="w-5 h-5 text-[#C9A961]" />
+                  <div>
+                    <div className="text-[10px] uppercase tracking-widest text-[#6B7280]">Email</div>
+                    <div className="font-display text-lg text-[#0B1A2E]">{profile.email}</div>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-5 h-5 text-[#0B1A2E]/40 group-hover:text-[#C9A961] group-hover:rotate-45 transition-all" />
+              </a>
+              <a
+                href={`tel:${profile.phone.replace(/\s/g, "")}`}
+                className="group flex items-center justify-between gap-6 py-5 border-b border-[#e8e2d1] hover:border-[#C9A961] transition-colors"
+              >
+                <div className="flex items-center gap-4">
+                  <Phone className="w-5 h-5 text-[#C9A961]" />
+                  <div>
+                    <div className="text-[10px] uppercase tracking-widest text-[#6B7280]">Phone · India</div>
+                    <div className="font-display text-lg text-[#0B1A2E]">{profile.phone}</div>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-5 h-5 text-[#0B1A2E]/40 group-hover:text-[#C9A961] group-hover:rotate-45 transition-all" />
+              </a>
+              <a
+                href={`tel:${profile.phoneUK.replace(/\s/g, "")}`}
+                className="group flex items-center justify-between gap-6 py-5 border-b border-[#e8e2d1] hover:border-[#C9A961] transition-colors"
+              >
+                <div className="flex items-center gap-4">
+                  <Phone className="w-5 h-5 text-[#C9A961]" />
+                  <div>
+                    <div className="text-[10px] uppercase tracking-widest text-[#6B7280]">Phone · UK</div>
+                    <div className="font-display text-lg text-[#0B1A2E]">{profile.phoneUK}</div>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-5 h-5 text-[#0B1A2E]/40 group-hover:text-[#C9A961] group-hover:rotate-45 transition-all" />
+              </a>
+              <div className="flex items-center gap-4 py-5 border-b border-[#e8e2d1]">
+                <MapPin className="w-5 h-5 text-[#C9A961]" />
+                <div>
+                  <div className="text-[10px] uppercase tracking-widest text-[#6B7280]">Location</div>
+                  <div className="font-display text-lg text-[#0B1A2E]">{profile.location}</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#0B1A2E]/20 text-sm text-[#0B1A2E] hover:border-[#0B1A2E] hover:bg-[#0B1A2E] hover:text-[#FBFAF6] transition-colors"
+              >
+                <Linkedin className="w-4 h-4" /> LinkedIn
+              </a>
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C9A961] text-[#0B1A2E] text-sm font-medium hover:bg-[#b8974d] transition-colors"
+              >
+                <Download className="w-4 h-4" /> Download Resume
+              </a>
+            </div>
+          </div>
+
+          {/* Right — form */}
+          <div className="lg:col-span-6 reveal">
+            <form
+              onSubmit={onSubmit}
+              className="p-8 md:p-10 rounded-3xl bg-[#F7F2E4]/60 border border-[#e8e2d1]"
+            >
+              <div className="text-[10px] uppercase tracking-[0.24em] text-[#6B7280] mb-6">Send a note</div>
+              <div className="space-y-5">
+                <div>
+                  <label className="block text-xs font-medium text-[#0B1A2E] mb-2">Name</label>
+                  <input
+                    value={form.name}
+                    onChange={handle("name")}
+                    type="text"
+                    className="w-full px-4 py-3.5 rounded-xl bg-white border border-[#e8e2d1] text-[15px] text-[#0B1A2E] outline-none focus:border-[#C9A961] focus:ring-2 focus:ring-[#C9A961]/20 transition"
+                    placeholder="Your full name"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-[#0B1A2E] mb-2">Email</label>
+                  <input
+                    value={form.email}
+                    onChange={handle("email")}
+                    type="email"
+                    className="w-full px-4 py-3.5 rounded-xl bg-white border border-[#e8e2d1] text-[15px] text-[#0B1A2E] outline-none focus:border-[#C9A961] focus:ring-2 focus:ring-[#C9A961]/20 transition"
+                    placeholder="you@company.com"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-[#0B1A2E] mb-2">Message</label>
+                  <textarea
+                    value={form.message}
+                    onChange={handle("message")}
+                    rows={5}
+                    className="w-full px-4 py-3.5 rounded-xl bg-white border border-[#e8e2d1] text-[15px] text-[#0B1A2E] outline-none focus:border-[#C9A961] focus:ring-2 focus:ring-[#C9A961]/20 transition resize-none"
+                    placeholder="Tell me about the project, program, or role…"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-[#0B1A2E] text-[#FBFAF6] font-medium hover:bg-[#132644] transition-colors"
+                >
+                  {sent ? (
+                    <><Check className="w-4 h-4" /> Ready to send</>
+                  ) : (
+                    <>Send message <Send className="w-4 h-4" /></>
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;

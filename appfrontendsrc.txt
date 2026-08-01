@@ -1,0 +1,15 @@
+/app/frontend/src/
+├── App.js
+├── App.css
+├── index.css
+├── mock.js
+└── components/
+    ├── Navbar.jsx
+    ├── Hero.jsx
+    ├── Marquee.jsx
+    ├── About.jsx
+    ├── Experience.jsx
+    ├── Skills.jsx
+    ├── Projects.jsx
+    ├── Contact.jsx
+    └── Footer.jsx

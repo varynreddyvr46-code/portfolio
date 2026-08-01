@@ -1,0 +1,65 @@
+/app/frontend/src/components/Footer.jsx
+import { assets, profile, nav } from "../mock";
+import { ArrowUp } from "lucide-react";
+
+const Footer = () => {
+  const top = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  return (
+    <footer className="relative bg-[#0B1A2E] text-[#FBFAF6] pt-20 pb-10">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-[#FBFAF6]/10">
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-4">
+              <img src={assets.logo} alt="VR monogram" className="w-14 h-14 object-contain bg-white rounded-xl p-1" />
+              <div>
+                <div className="font-display text-2xl font-semibold text-[#C9A961] uppercase">
+                  {profile.fullName}
+                </div>
+                <div className="text-xs uppercase tracking-[0.22em] text-[#FBFAF6]/50 mt-1">
+                  Mechanical Design Engineer
+                </div>
+              </div>
+            </div>
+            <p className="mt-6 max-w-md text-sm text-[#FBFAF6]/60 leading-relaxed font-display italic">
+              "Discipline. Vision. Growth. Legacy."
+            </p>
+          </div>
+
+          <div className="md:col-span-3">
+            <div className="text-[10px] uppercase tracking-[0.24em] text-[#FBFAF6]/50 mb-4">Navigate</div>
+            <ul className="space-y-2 text-sm">
+              {nav.map((n) => (
+                <li key={n.id}>
+                  <button
+                    onClick={() => document.getElementById(n.id)?.scrollIntoView({ behavior: "smooth" })}
+                    className="link-under text-[#FBFAF6]/85 hover:text-[#FBFAF6]"
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-4">
+            <div className="text-[10px] uppercase tracking-[0.24em] text-[#FBFAF6]/50 mb-4">Elsewhere</div>
+            <ul className="space-y-2 text-sm">
+              <li><a href={`mailto:${profile.email}`} className="link-under text-[#FBFAF6]/85">{profile.email}</a></li>
+              <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link-under text-[#FBFAF6]/85">LinkedIn</a></li>
+              <li><a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" download className="link-under text-[#FBFAF6]/85">Download Resume</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#FBFAF6]/50">
+          <span>© {new Date().getFullYear()} VARUN R REDDY — Designing solutions. Building impact.</span>
+          <button onClick={top} className="inline-flex items-center gap-2 hover:text-[#C9A961] transition-colors">
+            Back to top <ArrowUp className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
