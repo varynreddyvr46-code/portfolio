@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Varun R Reddy — Mechanical Design Engineer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" onclick="scrollToId('top')">
+        <img src="assets/logo.png" alt="VR monogram" class="brand-logo" />
+        <div class="brand-text">
+          <div class="name">VARUN R REDDY</div>
+          <div class="title">Mechanical Design Engineer</div>
+        </div>
+      </a>
+
+      <nav class="nav-desktop">
+        <button onclick="scrollToId('about')"><span class="mono">01</span> About</button>
+        <button onclick="scrollToId('projects')"><span class="mono">02</span> Projects</button>
+        <button onclick="scrollToId('contact')"><span class="mono">03</span> Contact</button>
+      </nav>
+
+      <div class="nav-cta">
+        <button onclick="scrollToId('contact')">Get in touch</button>
+        <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="mobile-menu">
+    <button onclick="scrollToId('about')">About</button>
+    <button onclick="scrollToId('projects')">Projects</button>
+    <button onclick="scrollToId('contact')">Contact</button>
+    <button onclick="scrollToId('contact')" class="primary">Get in touch</button>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="badge">Available for aerospace design roles</div>
+
+          <h1 class="hero-name">VARUN<br>R REDDY</h1>
+
+          <div class="hero-copy">
+            <p><strong>Mechanical Design Engineer</strong> — Aerospace Cabin Interiors. I ship real cabin-interior product — 3D models, drawings, and manufacturable modules — for programs like the <em>A350-1000 First Class Suite</em>.</p>
+            <p class="tagline">"Discipline. Vision. Growth. Legacy."</p>
+
+            <div class="meta">
+              <div class="meta-item">Bengaluru</div>
+              <a href="mailto:you@example.com" class="meta-item">you@example.com</a>
+            </div>
+
+            <div class="hero-actions">
+              <button onclick="scrollToId('projects')" class="btn-dark">View highlights ↓</button>
+              <a href="#" class="btn-gold" download>Download resume</a>
+              <button onclick="scrollToId('contact')" class="btn-outline">Contact me</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="portrait-wrap">
+            <img src="assets/portrait.jpg" alt="Portrait" class="portrait" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container grid">
+        <aside class="col-4 sticky">
+          <p class="mono small highlight">About</p>
+          <div class="section-line"></div>
+          <p class="muted">The background, the practice, and the operating principles that guide the work.</p>
+        </aside>
+
+        <div class="col-8">
+          <h2 class="display">Design with <span class="italic gold">rigour</span> and craft.</h2>
+          <div class="prose">
+            <p>Mechanical design engineer specialising in cabin interiors, seating programs and new product introductions. I combine CAD proficiency, drawing standards and supplier collaboration to deliver manufacturable assemblies.</p>
+
+            <div class="pill-row">
+              <div class="pill">
+                <div class="mono small gold">01</div>
+                <div class="pill-title">Systems-first</div>
+                <div class="pill-sub">Design that integrates across disciplines</div>
+              </div>
+              <div class="pill">
+                <div class="mono small gold">02</div>
+                <div class="pill-title">Manufacturable</div>
+                <div class="pill-sub">From model to shop-ready release</div>
+              </div>
+              <div class="pill">
+                <div class="mono small gold">03</div>
+                <div class="pill-title">Iterative</div>
+                <div class="pill-sub">Rapid cycles, clear decisions</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section dark">
+      <div class="container">
+        <div class="grid intro">
+          <div class="col-4">
+            <p class="mono small gold">Selected Highlights</p>
+            <div class="section-line gold"></div>
+            <p class="muted">A short list of the programs and packages I've owned or contributed to.</p>
+          </div>
+          <div class="col-8">
+            <h2 class="display">Work that <span class="italic gold">flies</span>.</h2>
+          </div>
+        </div>
+
+        <div class="projects-list">
+          <!-- Example project item -->
+          <a href="#contact" onclick="scrollToId('contact')" class="project">
+            <div class="proj-index mono">01</div>
+            <div class="proj-main">
+              <h3>First-class suite — cabin layout and integration</h3>
+              <p class="muted">Lead mechanical design and assembly definition for a premium cabin module, producing CAD, BOMs and supplier release packs.</p>
+              <div class="tags">
+                <span>CAD</span><span>Integration</span><span>Manufacturing</span>
+              </div>
+            </div>
+            <div class="proj-meta">
+              <div>Program</div>
+              <div class="gold">Released</div>
+            </div>
+          </a>
+
+          <!-- Duplicate or add more project items here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container grid">
+        <div class="col-6">
+          <p class="mono small gold">05 · Get in touch</p>
+          <div class="section-line"></div>
+          <h2 class="display">Let's build the <span class="italic gold">next module</span>, together.</h2>
+          <p class="muted">Open to design-engineer opportunities in aerospace cabin interiors, seating programs, and NPI support — in Bengaluru or on deputation.</p>
+
+          <div class="contact-cards">
+            <a href="mailto:you@example.com" class="contact-card">
+              <div class="label">Email</div>
+              <div class="value">you@example.com</div>
+            </a>
+            <a href="tel:+911234567890" class="contact-card">
+              <div class="label">Phone · India</div>
+              <div class="value">+91 12345 67890</div>
+            </a>
+            <div class="contact-card">
+              <div class="label">Location</div>
+              <div class="value">Bengaluru</div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <a href="#" class="btn-outline">LinkedIn</a>
+            <a href="#" class="btn-gold" download>Download Resume</a>
+          </div>
+        </div>
+
+        <div class="col-6">
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('This demo opens your mail client. Replace action with your form handler.');">
+            <div class="small muted">Send a note</div>
+            <label>Name<input type="text" placeholder="Your full name" required></label>
+            <label>Email<input type="email" placeholder="you@company.com" required></label>
+            <label>Message<textarea rows="5" placeholder="Tell me about the project, program, or role…" required></textarea></label>
+            <button type="submit" class="btn-dark full">Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer dark">
+      <div class="container footer-grid">
+        <div>
+          <img src="assets/logo.png" alt="logo" class="brand-logo small" />
+          <div class="brand-name gold">VARUN R REDDY</div>
+          <div class="muted">Mechanical Design Engineer</div>
+          <p class="muted italic">"Discipline. Vision. Growth. Legacy."</p>
+        </div>
+
+        <div>
+          <div class="mono small muted">Navigate</div>
+          <ul class="footer-nav">
+            <li><button onclick="scrollToId('about')">About</button></li>
+            <li><button onclick="scrollToId('projects')">Projects</button></li>
+            <li><button onclick="scrollToId('contact')">Contact</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="mono small muted">Elsewhere</div>
+          <ul class="footer-nav">
+            <li><a href="mailto:you@example.com">you@example.com</a></li>
+            <li><a href="#" target="_blank">LinkedIn</a></li>
+            <li><a href="#" download>Download Resume</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© <span id="year"></span> VARUN R REDDY — Designing solutions. Building impact.</span>
+        <button onclick="scrollToId('top')" class="btn-text">Back to top ↑</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Helpers
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+    function toggleMobileMenu() {
+      const m = document.getElementById('mobileMenu');
+      m.classList.toggle('open');
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
